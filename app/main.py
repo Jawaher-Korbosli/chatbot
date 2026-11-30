@@ -1,10 +1,12 @@
 from fastapi import FastAPI
-from app.api.chat import router
+from app.routes.chat import router as chat_router
 
-app = FastAPI(title="Chatbot API")
+app = FastAPI(title="Chatbot API",
+              description="My JIJI chatbot using Python and FastAPI",
+            version="1.0.0")
 
-app.include_router(router)
+app.include_router(chat_router)
 
 @app.get("/")
 async def root():
-    return {"message": "Chatbot API is running"}
+    return {"message": "Welcome to my JIJI chatbot API"}
